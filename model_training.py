@@ -71,6 +71,7 @@ X, y = smote.fit_resample(X, y)
 # -----------------------------
 scaler = StandardScaler()
 X = scaler.fit_transform(X)
+pickle.dump(scaler, open("model/scaler.pkl", "wb"))
 
 # -----------------------------
 # Train Test Split

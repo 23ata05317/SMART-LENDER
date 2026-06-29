@@ -6,6 +6,7 @@ app = Flask(__name__)
 
 # Load trained model
 model = pickle.load(open("model/model.pkl", "rb"))
+scaler = pickle.load(open("model/scaler.pkl", "rb"))
 
 @app.route("/")
 def home():
@@ -45,8 +46,12 @@ def submit():
         credit_history,
         property_area
     ]]
+    data = scaler.transform(data)
 
     prediction = model.predict(data)
+    print("Scaled Input:", data)
+    print("Prediction:", prediction)
+    
 
     if prediction[0] == 1:
         result = "Loan Approved ✅"
