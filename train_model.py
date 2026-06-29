@@ -61,3 +61,10 @@ plt.figure(figsize=(8,4))
 sns.countplot(x="Loan_Amount_Term", hue="Property_Area", data=df)
 plt.title("Loan Amount Term vs Property Area")
 plt.show()
+# -----------------------------
+# Multivariate Analysis
+# -----------------------------
+plt.figure(figsize=(10,8))
+sns.heatmap(df.corr(numeric_only=True), annot=True, cmap="coolwarm")
+plt.title("Correlation Heatmap")
+plt.show()
